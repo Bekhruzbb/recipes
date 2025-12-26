@@ -1,0 +1,26 @@
+
+<nav aria-label="...">
+  <ul class="pagination justify-content-center mb-5">
+  {% if recipes.has_previous %}
+    <li class="page-item">
+      <a class="page-link" href="?page={{recipes.previous_page_number}}">Previous</a>
+    </li>
+    {% endif %}
+    {% for i in paginator.page_range %}
+
+    <li class="page-item">
+      {% if recipes.number == i %}
+      <a class="page-link" href="?page={{i}}">{{i}}</a></li>
+    <li class="page-item active">
+      {% else %}
+      <a class="page-link" href="?page={{i}}" aria-current="page">{{i}}</a>
+      {% endif %}
+    </li>
+    {% endfor %}
+    {% if recipes.has_next %}
+    <li class="page-item">
+      <a class="page-link" href="?page={{recipes.next_page_number}}">Next</a>
+    </li>
+  </ul>
+  {% endif %}
+</nav>

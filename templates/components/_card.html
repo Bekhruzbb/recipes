@@ -1,0 +1,22 @@
+<div class="card mb-5">
+  {% if recipe.preview %}
+  <img src="{{ recipe.preview.url }}" class="card-img-top" alt="..." height="350">
+  {% else %}
+  <img src="https://sts-zapchasti.by/wp-content/uploads/2024/07/skoro-zdes-budet-foto-1.png" class="card-img-top" alt="...">
+  {% endif %}
+  <div class="card-body">
+    <h5 class="card-title">{{ recipe.title }}</h5>
+    <p class="card-text">{{ recipe.short_description}}</p>
+  </div>
+  <ul class="list-group list-group-flush">
+    <li class="list-group-item"><b>Заголовок </b>{{ recipe.title }}</li>
+    <li class="list-group-item"><b>Автор </b>{{ recipe.author }}</li>
+    <li class="list-group-item"><b>Дата </b>{{recipe.created_at}}</li>
+  </ul>
+  <div class="card-body">
+    {% if recipe.slug %}
+    <a href="{% url 'recipe-detail' recipe_slug=recipe.slug %}" class="card-link">Подробнее</a>
+    {% endif %}
+  </div>
+</div>
+

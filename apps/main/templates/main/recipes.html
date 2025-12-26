@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Recipes page
+{% endblock %}
+
+{% block content %}
+<div class="row row-gap-3 mb-5">
+    {% for recipe in recipes %}
+    <div class="col-3 mt-5">
+        {% include 'components/_card.html' %}
+    </div>
+    {% endfor %}
+    </div>
+{% include 'components/paginator.html' %}
+{% endblock %}

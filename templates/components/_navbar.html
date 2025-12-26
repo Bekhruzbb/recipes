@@ -1,0 +1,44 @@
+<nav class="navbar navbar-expand-lg bg-body-tertiary">
+  <div class="container">
+    <a class="navbar-brand" href="{% url 'home' %}">Recipes</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+        <li class="nav-item">
+          <a class="nav-link" href="{% url 'contacts' %}">Contacts</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="{% url 'about' %}">About</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="{% url 'recipes' %}">Recipes</a>
+        </li>
+        {% if request.user.is_authenticated %}
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+            {{ request.user.username|title }}
+          </a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="{% url 'form' %}">Add recipe</a></li>
+            <li><a class="dropdown-item" href="{% url 'profile' %}">Profile</a></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><a class="dropdown-item" href="{% url 'logout' %}">Quit</a></li>
+          </ul>
+        </li>
+        {% endif %}
+      </ul>
+      <form class="d-flex" role="search" action="{% url 'search' %}">
+        <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search" name="q"/>
+        <button class="btn btn-outline-success" type="submit">Search</button>
+      </form>
+      {% if not request.user.is_authenticated %}
+      <div class="d-flex column-gap-2 ms-2">
+        <a href="{% url 'login' %}" class="btn btn-success">Вход</a>
+        <a href="{% url 'registration' %}" class="btn btn-warning">Регистрация</a>
+      </div>
+      {% endif %}
+    </div>
+  </div>
+</nav>

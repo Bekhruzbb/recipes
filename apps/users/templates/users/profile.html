@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+
+{% block title %}
+{{request.user.username}}
+{% endblock %}
+{% block content %}
+
+
+<div class="row row-gap-3 mb-5">
+    {% for recipe in request.user.recipes.all %}
+    <div class="col-3">
+        {% include 'components/_card.html' %}
+    </div>
+    {% endfor %}
+</div>
+{% include 'components/paginator.html' %}
+{% endblock %}
